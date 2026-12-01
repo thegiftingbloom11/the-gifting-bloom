@@ -1475,41 +1475,59 @@ input[type="checkbox"] {
   }
 }
 .gift-finder-scene {
+  --finder-art-width: min(74%, 215px);
   position: relative;
-  width: min(74%, 215px);
+  width: 100%;
   display: grid;
   justify-items: center;
+  gap: 6px;
   padding-block: 12px;
 }
 .gift-finder-art {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  background: url("./assets/gift-finder-illustrations.webp") 0 0 / 300% 200% no-repeat;
-  filter: contrast(1.14) brightness(1.09);
-  mask-image: linear-gradient(transparent, #000 7%, #000 96%, transparent);
-  mix-blend-mode: multiply;
+  /* The six illustrations have uneven spacing on the 1254px square sheet. */
+  --crop-x: 0;
+  --crop-y: 52;
+  --crop-width: 418;
+  --crop-height: 550;
+  width: calc(var(--finder-art-width) * var(--crop-width) / 434);
+  aspect-ratio: var(--crop-width) / var(--crop-height);
+  background-image: url("./assets/gift-finder-illustrations.webp");
+  background-repeat: no-repeat;
+  background-size: calc(100% * 1254 / var(--crop-width)) auto;
+  background-position:
+    calc(100% * var(--crop-x) / (1254 - var(--crop-width)))
+    calc(100% * var(--crop-y) / (1254 - var(--crop-height)));
+  filter: contrast(1.14) brightness(1.13);
+  mix-blend-mode: darken;
   animation: gift-finder-arrive 380ms ease-out;
 }
 .gift-finder-art[data-scene="1"] {
-  background-position: 50% 0;
+  --crop-x: 418;
+  --crop-width: 414;
 }
 .gift-finder-art[data-scene="2"] {
-  background-position: 100% 0;
+  --crop-x: 832;
+  --crop-width: 422;
+}
+.gift-finder-art:is([data-scene="3"], [data-scene="4"], [data-scene="5"]) {
+  --crop-y: 665;
 }
 .gift-finder-art[data-scene="3"] {
-  background-position: 0 100%;
+  --crop-width: 434;
 }
 .gift-finder-art[data-scene="4"] {
-  background-position: 50% 100%;
+  --crop-x: 435;
+  --crop-width: 388;
 }
 .gift-finder-art[data-scene="5"] {
-  background-position: 100% 100%;
+  --crop-x: 833;
+  --crop-width: 421;
 }
 .gift-finder-caption {
   display: flex;
   align-items: center;
   gap: 9px;
-  max-width: 100%;
+  max-width: calc(100% - 16px);
   color: var(--plum);
   font-size: 0.9rem;
   font-weight: 700;
@@ -1519,6 +1537,7 @@ input[type="checkbox"] {
   border-radius: 999px;
   padding: 4px 10px;
   background: #fff9f2;
+  white-space: nowrap;
 }
 .gift-finder-symbol {
   display: grid;
@@ -1818,7 +1837,7 @@ progress {
     min-height: 0;
   }
   .gift-finder-scene {
-    width: min(52%, 158px);
+    --finder-art-width: min(52%, 132px);
   }
   .gift-finder-steps {
     column-gap: 8px;
