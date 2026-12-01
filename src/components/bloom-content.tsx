@@ -223,7 +223,7 @@ function ReelGrid({ embedded = false }: { embedded?: boolean } = {}) {
                         View this bloom <ArrowRight size={15} />
                       </button>
                     </DialogTrigger>
-                    <ProductPreview product={product} embedded />
+                    <ProductPreview product={product} />
                   </Dialog>
                 ) : (
                   <Link className="text-link" to="/product/$slug" params={{ slug: product.slug }}>
@@ -565,7 +565,7 @@ export function Policy({ type }: { type: keyof typeof policies }) {
   const { settings } = useBloom();
   const [title, fallback] = policies[type];
   return (
-    <main className={type === "privacy" ? "wrap inner-page privacy-page" : "wrap inner-page"}>
+    <main className="wrap inner-page">
       <PageHeading label="Customer care" title={title} />
       <div className="panel policy">
         <p className="preserve-lines">

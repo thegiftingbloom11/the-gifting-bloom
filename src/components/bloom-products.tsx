@@ -208,30 +208,26 @@ function PreviewDetails({ product }: { product: Product }) {
   );
 }
 
-export function ProductPreview({
-  product,
-  embedded = false,
-}: {
-  product: Product;
-  embedded?: boolean;
-}) {
+export function ProductPreview({ product }: { product: Product }) {
   return (
     <DialogContent className="bloom-dialog quick-view">
       <DialogTitle>{product.name}</DialogTitle>
-      <div>
-        <div className="quick-view-photos">
-          <ProductPhotos product={product} />
-          {embedded && product.video && (
-            <video
-              className="product-video"
-              src={product.video}
-              controls
-              playsInline
-              preload="none"
-            />
-          )}
+      <div className="quick-view-scroll">
+        <div className="quick-view-body">
+          <div className="quick-view-photos">
+            <ProductPhotos product={product} />
+            {product.video && (
+              <video
+                className="product-video"
+                src={product.video}
+                controls
+                playsInline
+                preload="none"
+              />
+            )}
+          </div>
+          <PreviewDetails product={product} />
         </div>
-        <PreviewDetails product={product} />
       </div>
     </DialogContent>
   );
@@ -275,27 +271,16 @@ export function ProductCard({
         data-product-slug={product.slug}
       >
         <div className="product-media">
-          {embedded ? (
-            <DialogTrigger asChild>
-              <button
-                type="button"
-                className="product-preview-trigger"
-                aria-label={"View " + product.name}
-                onClick={selectItem}
-              >
-                {photo}
-              </button>
-            </DialogTrigger>
-          ) : (
-            <Link
-              to="/product/$slug"
-              params={{ slug: product.slug }}
-              aria-label={product.name}
+          <DialogTrigger asChild>
+            <button
+              type="button"
+              className="product-preview-trigger"
+              aria-label={"View " + product.name}
               onClick={selectItem}
             >
               {photo}
-            </Link>
-          )}
+            </button>
+          </DialogTrigger>
           {product.is_demo ? (
             <span className="pill product-photo-pill">Illustration</span>
           ) : (
@@ -320,7 +305,7 @@ export function ProductCard({
           <div className="product-actions">
             <DialogTrigger asChild>
               <button type="button" className="btn btn-primary product-cta" onClick={selectItem}>
-                {embedded ? "View gift" : "Quick view"}
+                View gift
               </button>
             </DialogTrigger>
             {bouquetBuilderEnabled && product.category === "bouquets" ? (
@@ -342,13 +327,13 @@ export function ProductCard({
                 params={{ slug: product.slug }}
                 onClick={selectItem}
               >
-                View gift <ArrowRight size={14} />
+                Product details <ArrowRight size={14} />
               </Link>
             )}
           </div>
         </div>
       </article>
-      <ProductPreview product={product} embedded={embedded} />
+      <ProductPreview product={product} />
     </Dialog>
   );
 }

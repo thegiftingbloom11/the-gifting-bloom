@@ -6,6 +6,7 @@ import { App, categoryRedirect, galleryRedirect, resolvePage } from "@/app";
 import { BloomShell } from "@/components/bloom-shell";
 import { Contact } from "@/components/bloom-content";
 import { Gallery } from "@/components/bloom-gallery";
+import { ProductPhotos } from "@/components/bloom-products";
 import type { StoreData } from "@/lib/bloom-api";
 import { studioCollection, withStudioCollection } from "@/lib/bloom-collection";
 import { bouquetBuilderEnabled, matchesProductCategory, matchesProductColours } from "@/lib/bloom";
@@ -144,15 +145,35 @@ describe("App routing", () => {
     expect(html).toContain('rel="canonical" href="https://example.com/product/pocketful-of-sun"');
   });
 
-  it("links to Contact without carrying the current category filter", () => {
+  it("renders a collection without the shared navigation bar", () => {
     render(
-      <MemoryRouter initialEntries={["/bouquets?category=single-flowers"]}>
-        <BloomShell store={catalogue} refreshStore={async () => {}}>
-          <main />
-        </BloomShell>
+      <MemoryRouter initialEntries={["/bouquets"]}>
+        <App initialStore={catalogue} requestOrigin="https://example.com" />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open menu" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Handmade Bouquets" })).toBeInTheDocument();
+  });
+
+  it("opens the homepage-style product popup from a bouquet photo or View gift button", () => {
+    const product = catalogue.products[0]!;
+    render(
+      <MemoryRouter initialEntries={["/bouquets"]}>
+        <App initialStore={catalogue} requestOrigin="https://example.com" />
+      </MemoryRouter>,
+    );
+    const card = within(screen.getAllByRole("article")[0]!);
+    fireEvent.click(card.getByRole("button", { name: "View " + product.name }));
+    let popup = screen.getByRole("dialog", { name: product.name });
+    expect(within(popup).getByRole("img")).toHaveAttribute("src", product.image_url);
+    fireEvent.click(within(popup).getByRole("button", { name: "Close" }));
+    fireEvent.click(card.getByRole("button", { name: "View gift" }));
+    popup = screen.getByRole("dialog", { name: product.name });
+    expect(within(popup).getByRole("link", { name: "Enquire about this gift" })).toHaveAttribute(
+      "href",
+      "/contact?gift=" + product.slug,
+    );
   });
 
   it("keeps the bouquet builder URL usable when the builder is paused", () => {
@@ -201,7 +222,37 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(31);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(64);
+    expect(new Set(photos).size).toBe(73);
+  });
+
+  it("lists each wrapped tulip in Single Flowers with its own photo", () => {
+    const tulips = studioCollection.filter(({ slug }) => slug.startsWith("wrapped-tulip-"));
+    expect(tulips.map(({ slug }) => slug.replace("wrapped-tulip-", ""))).toEqual([
+      "red",
+      "pink",
+      "chocolate-brown",
+      "ivory-blush",
+      "pink-lavender",
+      "royal-blue",
+      "lavender",
+      "yellow",
+    ]);
+    tulips.forEach((product) => {
+      expect(product.category).toBe("single-flowers");
+      expect(product.image_url).toContain("/collection/" + product.slug + ".jpg");
+      expect(product.images).toEqual([]);
+      expect(resolvePage("/product/" + product.slug, catalogue)).toMatchObject({
+        status: 200,
+        title: product.name,
+      });
+    });
+  });
+
+  it("shows only the selected tulip photo when opening an individual tulip", () => {
+    const product = studioCollection.find(({ slug }) => slug === "wrapped-tulip-red")!;
+    render(<ProductPhotos product={product} />);
+    expect(screen.getByRole("img")).toHaveAttribute("src", product.image_url);
+    expect(screen.queryByRole("group", { name: "Product photos" })).not.toBeInTheDocument();
   });
 
   it("shows homepage collection gifts in their requested positions with their photos", () => {
@@ -220,12 +271,25 @@ describe("App routing", () => {
     );
     const cards = collection.getAllByRole("article");
     const gifts = [
-      [0, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
-      [1, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
-      [2, "Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
-      [3, "Red Lily in Pink Marble Wrap", "red-lily-pink-marble-wrap"],
-      [8, "Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
+      [
+        0,
+        "Wrapped Tulips – Assorted Colours",
+        "wrapped-tulips-assorted-colours",
+        "wrapped-tulip-colour-gallery",
+      ],
+      [1, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
+      [2, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
+      [3, "Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
+      [4, "Wrapped Chocolate Brown Tulip", "wrapped-tulip-chocolate-brown"],
+      [5, "Wrapped Ivory and Blush Tulip", "wrapped-tulip-ivory-blush"],
+      [6, "Wrapped Pink and Lavender Tulip", "wrapped-tulip-pink-lavender"],
+      [7, "Wrapped Royal Blue Tulip", "wrapped-tulip-royal-blue"],
+      [8, "Wrapped Red Tulip", "wrapped-tulip-red"],
+      [9, "Wrapped Pink Tulip", "wrapped-tulip-pink"],
+      [10, "Wrapped Lavender Tulip", "wrapped-tulip-lavender"],
+      [11, "Wrapped Yellow Tulip", "wrapped-tulip-yellow"],
       [12, "Sunflower and Daisy Bouquet with Gold Bow", "sunflower-daisy-bouquet-gold-bow"],
+      [13, "Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
     ] as const;
     gifts.forEach(([index, name, slug, photo = slug]) => {
       const card = within(cards[index]!);
@@ -244,10 +308,26 @@ describe("App routing", () => {
     ).toEqual([
       "pocketful-of-sun",
       "lavender-lily-bouquet-peach-ribbon",
-      "lavender-letter",
       "sunflower-daisy-bouquet-pink-mesh",
+      "lavender-letter",
       "kraft-sunflower-daisy-bouquet",
     ]);
+  });
+
+  it("shows the tulip group photo first on the Single Flowers page too", () => {
+    render(
+      <MemoryRouter initialEntries={["/single-flowers"]}>
+        <App initialStore={catalogue} requestOrigin="https://example.com" />
+      </MemoryRouter>,
+    );
+    const firstCard = within(screen.getAllByRole("article")[0]!);
+    expect(firstCard.getByRole("heading", { level: 3 })).toHaveTextContent(
+      "Wrapped Tulips – Assorted Colours",
+    );
+    expect(firstCard.getByRole("img")).toHaveAttribute(
+      "src",
+      expect.stringContaining("/collection/wrapped-tulip-colour-gallery.jpg"),
+    );
   });
 
   it("keeps live catalogue entries without duplicating studio products or returning old demos", () => {

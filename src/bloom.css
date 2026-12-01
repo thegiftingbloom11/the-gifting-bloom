@@ -160,24 +160,6 @@ body {
   flex-wrap: wrap;
   gap: 12px;
 }
-.icon-button {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  min-width: 42px;
-  min-height: 42px;
-  border-radius: 50%;
-  color: var(--plum);
-  transition:
-    background 0.2s,
-    color 0.2s;
-  background: transparent;
-}
-.icon-button:hover,
-.icon-button[aria-pressed="true"] {
-  background: #f8e2e8;
-  color: var(--rose);
-}
 .pill {
   display: inline-flex;
   align-items: center;
@@ -191,38 +173,6 @@ body {
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.12em;
-}
-.bloom-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 30;
-  padding: 16px clamp(16px, 3vw, 44px) 0;
-  pointer-events: none;
-}
-.nav-inner {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 64px;
-  padding: 3px 18px 3px 22px;
-  max-width: 1450px;
-  margin: auto;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-.bloom-nav-solid .nav-inner {
-  background: #fffaf6f5;
-  border-color: #ebd9da;
-  box-shadow: 0 8px 35px #66394b0d;
-  backdrop-filter: blur(12px);
 }
 .wordmark {
   display: inline-flex;
@@ -239,32 +189,6 @@ body {
   flex: none;
   object-fit: contain;
 }
-.desktop-menu,
-.nav-actions {
-  display: flex;
-  align-items: center;
-}
-.desktop-menu {
-  gap: clamp(10px, 1.5vw, 27px);
-}
-.desktop-menu a {
-  font-size: 0.78rem;
-  color: var(--plum);
-  font-weight: 650;
-  white-space: nowrap;
-}
-.desktop-menu a:hover,
-.desktop-menu a[data-status="active"] {
-  color: var(--rose);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.nav-actions {
-  gap: 1px;
-}
-.mobile-menu {
-  display: none;
-}
 .bloom-dialog {
   border-radius: 24px;
   background: var(--paper);
@@ -276,20 +200,6 @@ body {
 .bloom-dialog [data-slot="dialog-title"],
 .bloom-dialog h2 {
   font: 500 clamp(1.55rem, 3.1vw, 2.6rem)/1.15 var(--display);
-}
-.mobile-menu-panel nav {
-  display: grid;
-}
-.mobile-menu-panel nav a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 43px;
-  padding: 4px 2px;
-  border-bottom: 1px solid var(--rule);
-}
-.mobile-menu-panel nav a[data-status="active"] {
-  color: var(--rose);
 }
 .bloom-story-track {
   height: 1010svh;
@@ -582,6 +492,12 @@ body {
   object-position: center 76%;
 }
 .product-card[data-product-slug="single-sunflower"] .product-media img {
+  object-position: center 34%;
+}
+.product-card[data-product-slug^="wrapped-tulip-"] .product-media img {
+  object-position: center 14%;
+}
+.product-card[data-product-slug="wrapped-tulips-assorted-colours"] .product-media img {
   object-position: center 34%;
 }
 .craft-image img,
@@ -933,12 +849,9 @@ button.swatch[aria-pressed="true"] {
   translate: 0 -1px;
 }
 .inner-page {
-  padding-top: clamp(108px, 10vw, 160px);
+  padding-top: clamp(44px, 6vw, 92px);
   padding-bottom: clamp(65px, 8vw, 110px);
   min-height: 65vh;
-}
-.privacy-page {
-  padding-top: clamp(44px, 6vw, 92px);
 }
 .page-heading {
   max-width: 880px;
@@ -1221,14 +1134,44 @@ input[type="checkbox"] {
 }
 .quick-view {
   max-width: min(94vw, 920px);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 8px;
+  overflow: hidden;
+}
+.quick-view-scroll {
+  min-height: 0;
+  padding: 0 16px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 .quick-view > h2 {
-  margin-bottom: 8px;
-  padding-inline: 24px;
+  align-content: center;
+  min-height: 48px;
+  padding: 8px 48px 0;
   text-align: center;
   overflow-wrap: anywhere;
 }
-.quick-view > div:not([data-state]) {
+.quick-view > button {
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--plum);
+  opacity: 1;
+}
+.quick-view > button:hover {
+  background: #f8e2e8;
+}
+.quick-view > button svg {
+  width: 20px;
+  height: 20px;
+}
+.quick-view-body {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 18px;
@@ -1838,15 +1781,6 @@ progress {
   .feeling-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .desktop-menu {
-    gap: 12px;
-  }
-  .nav-inner {
-    padding-inline: 13px;
-  }
-  .desktop-menu a {
-    font-size: 0.74rem;
-  }
   .wrap {
     width: calc(100% - 64px);
   }
@@ -1854,15 +1788,6 @@ progress {
 @media (max-width: 920px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .desktop-menu {
-    display: none;
-  }
-  .mobile-menu {
-    display: inline-grid;
-  }
-  .bloom-nav .wordmark {
-    font-size: 1.6rem;
   }
   .feeling-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1882,7 +1807,7 @@ progress {
     width: min(100%, 390px);
     justify-self: center;
   }
-  .quick-view > div:not([data-state]) {
+  .quick-view-body {
     grid-template-columns: minmax(0, 1fr);
   }
   .gift-finder-quiz {
@@ -1898,24 +1823,9 @@ progress {
   .gift-finder-steps {
     column-gap: 8px;
   }
-  .bloom-nav {
-    padding: 8px 9px 0;
-  }
-  .nav-inner {
-    padding-inline: 7px;
-    min-height: 55px;
-    gap: 5px;
-  }
-  .bloom-nav .wordmark {
-    font-size: clamp(1.18rem, 5vw, 1.61rem);
-    gap: 5px;
-  }
   .wordmark .bloom-logo {
     width: 40px;
     height: 40px;
-  }
-  .nav-search {
-    display: none;
   }
   .floating-chat {
     right: max(12px, env(safe-area-inset-right));

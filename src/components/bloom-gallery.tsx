@@ -51,10 +51,20 @@ const latestCollectionSlugs = new Set([
   "red-lily-pink-marble-wrap",
 ]);
 
-// Move the later card first so placing the earlier one preserves both desktop row starts.
-const homepageBouquetPositions = [
+const assortedTulipsSlug = "wrapped-tulips-assorted-colours";
+
+const homepageCardPositions = [
+  [assortedTulipsSlug, 0],
+  ["wrapped-tulip-chocolate-brown", 4],
+  ["wrapped-tulip-ivory-blush", 5],
+  ["wrapped-tulip-pink-lavender", 6],
+  ["wrapped-tulip-royal-blue", 7],
+  ["wrapped-tulip-red", 8],
+  ["wrapped-tulip-pink", 9],
+  ["wrapped-tulip-lavender", 10],
+  ["wrapped-tulip-yellow", 11],
   ["sunflower-daisy-bouquet-gold-bow", 12],
-  ["sunflower-daisy-bouquet-pink-mesh", 8],
+  ["sunflower-daisy-bouquet-pink-mesh", 13],
 ] as const;
 
 export function Gallery({
@@ -83,7 +93,7 @@ export function Gallery({
   if (collection || filterCategory === "mini-gifts") {
     options.set("mini-gifts", "Mini gifts");
   }
-  const matches = products.filter(
+  let matches = products.filter(
     (item) =>
       (collection
         ? matchesCollection(item, collection.filter)
@@ -96,13 +106,18 @@ export function Gallery({
         Number(latestCollectionSlugs.has(b.slug)) - Number(latestCollectionSlugs.has(a.slug)),
     );
     if (!filterCategory && !filterOccasion) {
-      for (const [slug, position] of homepageBouquetPositions) {
-        const index = matches.findIndex((product) => product.slug === slug);
-        if (index === -1) continue;
-        const [product] = matches.splice(index, 1);
+      const productsBySlug = new Map(matches.map((product) => [product.slug, product]));
+      matches = matches.filter(
+        ({ slug }) => !homepageCardPositions.some(([placedSlug]) => placedSlug === slug),
+      );
+      for (const [slug, position] of homepageCardPositions) {
+        const product = productsBySlug.get(slug);
         if (product) matches.splice(position, 0, product);
       }
     }
+  } else if (filterCategory === "single-flowers") {
+    const index = matches.findIndex((product) => product.slug === assortedTulipsSlug);
+    if (index > 0) matches.unshift(...matches.splice(index, 1));
   }
   const Container = embedded ? "section" : "main";
 

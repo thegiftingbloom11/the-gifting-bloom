@@ -1,26 +1,9 @@
 import { Link } from "./bloom-navigation";
 import { useLocation } from "react-router";
-import {
-  ArrowUpRight,
-  Instagram,
-  Mail,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Phone,
-  Search,
-} from "lucide-react";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { createContext, useContext, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-  DialogClose,
-} from "@/components/ui/dialog";
-import {
-  bouquetBuilderEnabled,
   businessAddress,
   businessEmail,
   businessWhatsAppNumber,
@@ -39,16 +22,6 @@ export function useBloom() {
   if (!store) throw new Error("Store context is missing");
   return store;
 }
-
-const links = [
-  ["home", "Home"],
-  ["collection", "Gallery"],
-  ...(bouquetBuilderEnabled ? ([["customise", "Customise"]] as const) : []),
-  ["our-story", "Our Story"],
-  ["instagram", "Instagram"],
-  ["contact", "Contact"],
-] as const;
-const activeSection = { exact: true, includeHash: true, includeSearch: false };
 
 export function WhatsAppIcon() {
   return (
@@ -69,7 +42,6 @@ export function BloomShell({
   children: ReactNode;
 }) {
   const path = useLocation().pathname.replace(/\/+$/, "") || "/";
-  const [menu, setMenu] = useState(false);
   const brand = store.settings["brand_name"] || "The Gifting Bloom";
   const social = store.settings["instagram"] || instagram;
   const address = store.settings["contact_address"]?.trim() || businessAddress;
@@ -79,64 +51,6 @@ export function BloomShell({
   return (
     <StoreContext.Provider value={{ ...store, refreshStore }}>
       <Toaster position="bottom-center" />
-      {path !== "/" && path !== "/privacy-policy" && !path.startsWith("/admin") && (
-        <header className="bloom-nav bloom-nav-solid">
-          <div className="nav-inner">
-            <Dialog open={menu} onOpenChange={setMenu}>
-              <DialogTrigger asChild>
-                <button className="icon-button mobile-menu" aria-label="Open menu">
-                  <Menu size={22} />
-                </button>
-              </DialogTrigger>
-              <DialogContent className="bloom-dialog mobile-menu-panel">
-                <DialogTitle>Explore the site</DialogTitle>
-                <nav aria-label="Mobile navigation">
-                  {[...links, ["gift-finder", "Gift Finder"]].map(([hash, name]) => (
-                    <DialogClose asChild key={hash}>
-                      <Link
-                        to={hash === "contact" ? "/contact" : "/"}
-                        hash={hash === "contact" ? undefined : hash}
-                        search={hash === "collection" || hash === "contact" ? undefined : true}
-                        activeOptions={activeSection}
-                      >
-                        {name}
-                        <ArrowUpRight size={17} />
-                      </Link>
-                    </DialogClose>
-                  ))}
-                </nav>
-              </DialogContent>
-            </Dialog>
-            <Link to="/" className="wordmark" aria-label={brand + " home"}>
-              <BloomLogo src={store.settings["logo"]} />
-              <span>{brand}</span>
-            </Link>
-            <nav className="desktop-menu" aria-label="Main navigation">
-              {links.map(([hash, name]) => (
-                <Link
-                  key={hash}
-                  to={hash === "contact" ? "/contact" : "/"}
-                  hash={hash === "contact" ? undefined : hash}
-                  search={hash === "collection" || hash === "contact" ? undefined : true}
-                  activeOptions={activeSection}
-                >
-                  {name}
-                </Link>
-              ))}
-            </nav>
-            <div className="nav-actions">
-              <Link
-                to="/"
-                hash="gift-finder"
-                aria-label="Find a gift"
-                className="icon-button nav-search"
-              >
-                <Search size={20} />
-              </Link>
-            </div>
-          </div>
-        </header>
-      )}
       {children}
       {!path.startsWith("/admin") && (
         <>

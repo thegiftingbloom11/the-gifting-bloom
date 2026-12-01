@@ -12,6 +12,15 @@ import pinkLilyStem from "@/assets/collection/pink-lily-stem.jpg";
 import wrappedMagentaLily from "@/assets/collection/wrapped-magenta-lily.jpg";
 import cherryKeychain from "@/assets/collection/cherry-keychain.jpg";
 import tulipKeychain from "@/assets/collection/tulip-keychain.jpg";
+import redTulip from "@/assets/collection/wrapped-tulip-red.jpg";
+import pinkTulip from "@/assets/collection/wrapped-tulip-pink.jpg";
+import chocolateBrownTulip from "@/assets/collection/wrapped-tulip-chocolate-brown.jpg";
+import ivoryBlushTulip from "@/assets/collection/wrapped-tulip-ivory-blush.jpg";
+import pinkLavenderTulip from "@/assets/collection/wrapped-tulip-pink-lavender.jpg";
+import royalBlueTulip from "@/assets/collection/wrapped-tulip-royal-blue.jpg";
+import lavenderTulip from "@/assets/collection/wrapped-tulip-lavender.jpg";
+import yellowTulip from "@/assets/collection/wrapped-tulip-yellow.jpg";
+import tulipColourGallery from "@/assets/collection/wrapped-tulip-colour-gallery.jpg";
 import sunflowerKeychain from "@/assets/collection/sunflower-keychain.jpg";
 import lavenderKeychain from "@/assets/collection/lavender-keychain.jpg";
 import flowerDiyaHolders from "@/assets/collection/flower-diya-holders.jpg";
@@ -114,6 +123,41 @@ function studioProduct(
   };
 }
 
+const wrappedTulips = [
+  [redTulip, "red", "Red", ["Rose", "Ivory"], "pleated ivory mesh and a pale gold bow"],
+  [pinkTulip, "pink", "Pink", ["Blush", "Ivory"], "pleated ivory mesh and a sheer white bow"],
+  [
+    chocolateBrownTulip,
+    "chocolate-brown",
+    "Chocolate Brown",
+    ["Brown", "Ivory"],
+    "dotted mesh and a pale gold bow",
+  ],
+  [
+    ivoryBlushTulip,
+    "ivory-blush",
+    "Ivory and Blush",
+    ["Ivory", "Blush"],
+    "pleated ivory mesh and a pale gold bow",
+  ],
+  [
+    pinkLavenderTulip,
+    "pink-lavender",
+    "Pink and Lavender",
+    ["Blush", "Lavender", "Blue"],
+    "pearl-trimmed blue mesh and a sheer peach bow",
+  ],
+  [royalBlueTulip, "royal-blue", "Royal Blue", ["Blue"], "pearl-trimmed blue mesh and a sheer bow"],
+  [
+    lavenderTulip,
+    "lavender",
+    "Lavender",
+    ["Lavender", "Blue"],
+    "pearl-trimmed blue mesh and a sheer white bow",
+  ],
+  [yellowTulip, "yellow", "Yellow", ["Gold", "Ivory"], "dotted mesh and a pale gold bow"],
+] as const;
+
 export const studioCollection = [
   studioProduct(
     sunflowerBouquetAngle,
@@ -215,6 +259,27 @@ export const studioCollection = [
     ["Gold", "Sage"],
     "A handmade sunflower in printed kraft wrap with a pale gold bow.",
     [occasions[1], occasions[3], occasions[4], occasions[5], occasions[7]],
+  ),
+  studioProduct(
+    tulipColourGallery,
+    "wrapped-tulips-assorted-colours",
+    "Wrapped Tulips – Assorted Colours",
+    "single-flowers",
+    ["Rose", "Blush", "Brown", "Ivory", "Lavender", "Blue", "Gold", "Sage"],
+    "Explore eight colours of individually wrapped handmade tulips and enquire about your favourite.",
+    [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
+    wrappedTulips.map(([photo]) => photo),
+  ),
+  ...wrappedTulips.map(([photo, shade, colour, colors, wrapping]) =>
+    studioProduct(
+      photo,
+      "wrapped-tulip-" + shade,
+      "Wrapped " + colour + " Tulip",
+      "single-flowers",
+      [...colors, "Sage"],
+      `A single handmade ${colour.toLowerCase()} tulip with green leaves, finished with ${wrapping}.`,
+      [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
+    ),
   ),
   studioProduct(
     wrappedBurgundyLily,
