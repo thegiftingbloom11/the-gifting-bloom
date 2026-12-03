@@ -21,6 +21,12 @@ import royalBlueTulip from "@/assets/collection/wrapped-tulip-royal-blue.jpg";
 import lavenderTulip from "@/assets/collection/wrapped-tulip-lavender.jpg";
 import yellowTulip from "@/assets/collection/wrapped-tulip-yellow.jpg";
 import tulipColourGallery from "@/assets/collection/wrapped-tulip-colour-gallery.jpg";
+import royalBlueTulipBouquet from "@/assets/collection/royal-blue-tulip-bouquet.jpg";
+import royalBlueTulipBouquetAngle from "@/assets/collection/royal-blue-tulip-bouquet-angle.jpg";
+import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
+import redLavenderTulipKeychain from "@/assets/collection/red-lavender-tulip-keychain.jpg";
+import pinkYellowTulipBowKeychain from "@/assets/collection/pink-yellow-tulip-bow-keychain.jpg";
+import chocolateBrownLilyKeychain from "@/assets/collection/chocolate-brown-lily-keychain.jpg";
 import sunflowerKeychain from "@/assets/collection/sunflower-keychain.jpg";
 import lavenderKeychain from "@/assets/collection/lavender-keychain.jpg";
 import flowerDiyaHolders from "@/assets/collection/flower-diya-holders.jpg";
@@ -345,6 +351,42 @@ export const studioCollection = [
     [occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
+    redCherryKeychain,
+    "red-cherry-keychain",
+    "Red Cherry Keychain",
+    "keychains",
+    ["Rose", "Sage"],
+    "Two bright red cherries with looped green stems on a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    redLavenderTulipKeychain,
+    "red-lavender-tulip-keychain",
+    "Red and Lavender Tulip Keychain",
+    "keychains",
+    ["Rose", "Lavender", "Sage", "Blue"],
+    "Two miniature tulips, one red and one lavender, finished with a pale blue bow and silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    pinkYellowTulipBowKeychain,
+    "pink-yellow-tulip-bow-keychain",
+    "Pink and Yellow Tulip Bow Keychain",
+    "keychains",
+    ["Blush", "Gold", "Sage", "Blue"],
+    "Pink and yellow tulip buds with a pale blue bow and a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    chocolateBrownLilyKeychain,
+    "chocolate-brown-lily-keychain",
+    "Chocolate Brown Lily Keychain",
+    "keychains",
+    ["Brown", "Gold"],
+    "A chocolate brown lily with a yellow centre on a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
     flowerDiyaHolders,
     "flower-diya-holders",
     "Flower Diya Holders",
@@ -461,6 +503,16 @@ export const studioCollection = [
     ["Blush", "Ivory", "Sage"],
     "Five peach tulips with deep green leaves and pale wrapping.",
     [occasions[0], occasions[1], occasions[2], occasions[7]],
+  ),
+  studioProduct(
+    royalBlueTulipBouquet,
+    "royal-blue-tulip-bouquet",
+    "Royal Blue Tulip Bouquet",
+    "bouquets",
+    ["Blue", "Sage", "Ivory", "Blush"],
+    "A royal blue tulip with green foliage, layered ivory wrapping, dotted mesh and a sheer peach bow.",
+    [occasions[1], occasions[2], occasions[3], occasions[7]],
+    [royalBlueTulipBouquetAngle],
   ),
   studioProduct(
     magentaLilyBouquet,

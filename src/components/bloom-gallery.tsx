@@ -52,6 +52,14 @@ const latestCollectionSlugs = new Set([
 ]);
 
 const assortedTulipsSlug = "wrapped-tulips-assorted-colours";
+const newGiftSlugs = [
+  "royal-blue-tulip-bouquet",
+  "red-cherry-keychain",
+  "red-lavender-tulip-keychain",
+  "pink-yellow-tulip-bow-keychain",
+  "chocolate-brown-lily-keychain",
+];
+const newGifts = new Set(newGiftSlugs);
 
 const homepageCardPositions = [
   [assortedTulipsSlug, 0],
@@ -65,6 +73,7 @@ const homepageCardPositions = [
   ["wrapped-tulip-yellow", 11],
   ["sunflower-daisy-bouquet-gold-bow", 12],
   ["sunflower-daisy-bouquet-pink-mesh", 13],
+  ...newGiftSlugs.map((slug, index) => [slug, 14 + index] as const),
 ] as const;
 
 export function Gallery({
@@ -118,6 +127,8 @@ export function Gallery({
   } else if (filterCategory === "single-flowers") {
     const index = matches.findIndex((product) => product.slug === assortedTulipsSlug);
     if (index > 0) matches.unshift(...matches.splice(index, 1));
+  } else if (filterCategory === "bouquets" || filterCategory === "keychains") {
+    matches.sort((a, b) => Number(newGifts.has(b.slug)) - Number(newGifts.has(a.slug)));
   }
   const Container = embedded ? "section" : "main";
 
