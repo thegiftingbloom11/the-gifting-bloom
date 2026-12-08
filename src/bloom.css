@@ -473,6 +473,56 @@ body {
   border: 0;
   background: transparent;
 }
+.product-photo-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  color: #fffaf6;
+  pointer-events: none;
+}
+.product-photo-controls button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.product-photo-controls button svg {
+  filter: drop-shadow(0 1px 2px #241b25);
+}
+.product-photo-controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.product-photo-controls .product-photo-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-inline: 4px;
+}
+.product-photo-dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #fffaf699;
+  box-shadow: 0 1px 2px #241b25;
+}
+.product-photo-dots > span[data-current="true"] {
+  width: 8px;
+  background: currentColor;
+}
+@media (pointer: coarse) {
+  .product-photo-controls button {
+    width: 44px;
+    height: 44px;
+  }
+}
 .product-media :is(img, .image-fallback),
 .detail-image :is(img, .image-fallback) {
   width: 100%;
@@ -1494,8 +1544,7 @@ input[type="checkbox"] {
   background-image: url("./assets/gift-finder-illustrations.webp");
   background-repeat: no-repeat;
   background-size: calc(100% * 1254 / var(--crop-width)) auto;
-  background-position:
-    calc(100% * var(--crop-x) / (1254 - var(--crop-width)))
+  background-position: calc(100% * var(--crop-x) / (1254 - var(--crop-width)))
     calc(100% * var(--crop-y) / (1254 - var(--crop-height)));
   filter: contrast(1.14) brightness(1.13);
   mix-blend-mode: darken;

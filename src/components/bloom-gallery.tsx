@@ -52,17 +52,22 @@ const latestCollectionSlugs = new Set([
 ]);
 
 const assortedTulipsSlug = "wrapped-tulips-assorted-colours";
+const photoBouquetSlug = "blue-lily-photo-bouquet";
 const newGiftSlugs = [
   "royal-blue-tulip-bouquet",
   "red-cherry-keychain",
   "red-lavender-tulip-keychain",
   "pink-yellow-tulip-bow-keychain",
   "chocolate-brown-lily-keychain",
+  photoBouquetSlug,
+  "red-hibiscus-stem",
+  "pearl-trimmed-floral-rangoli",
 ];
 const newGifts = new Set(newGiftSlugs);
 
 const homepageCardPositions = [
   [assortedTulipsSlug, 0],
+  [photoBouquetSlug, 1],
   ["wrapped-tulip-chocolate-brown", 4],
   ["wrapped-tulip-ivory-blush", 5],
   ["wrapped-tulip-pink-lavender", 6],
@@ -73,7 +78,9 @@ const homepageCardPositions = [
   ["wrapped-tulip-yellow", 11],
   ["sunflower-daisy-bouquet-gold-bow", 12],
   ["sunflower-daisy-bouquet-pink-mesh", 13],
-  ...newGiftSlugs.map((slug, index) => [slug, 14 + index] as const),
+  ...newGiftSlugs
+    .map((slug, index) => [slug, 14 + index] as const)
+    .filter(([slug]) => slug !== photoBouquetSlug),
 ] as const;
 
 export function Gallery({
@@ -124,11 +131,12 @@ export function Gallery({
         if (product) matches.splice(position, 0, product);
       }
     }
-  } else if (filterCategory === "single-flowers") {
-    const index = matches.findIndex((product) => product.slug === assortedTulipsSlug);
-    if (index > 0) matches.unshift(...matches.splice(index, 1));
-  } else if (filterCategory === "bouquets" || filterCategory === "keychains") {
+  } else {
     matches.sort((a, b) => Number(newGifts.has(b.slug)) - Number(newGifts.has(a.slug)));
+    if (filterCategory === "single-flowers") {
+      const index = matches.findIndex((product) => product.slug === assortedTulipsSlug);
+      if (index > 0) matches.unshift(...matches.splice(index, 1));
+    }
   }
   const Container = embedded ? "section" : "main";
 

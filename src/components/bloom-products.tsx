@@ -1,5 +1,5 @@
 import { Link } from "./bloom-navigation";
-import { ArrowRight, Flower2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Flower2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   Dialog,
@@ -67,9 +67,21 @@ export function ProductImage({
   );
 }
 
-export function ProductPhotos({ product, detail = false }: { product: Product; detail?: boolean }) {
-  const photos = [...new Set([product.image_url, ...product.images].filter(Boolean))];
-  const [selected, selectPhoto] = useState<string>();
+function productPhotoSources(product: Product) {
+  return [...new Set([product.image_url, ...product.images].filter(Boolean))];
+}
+
+export function ProductPhotos({
+  product,
+  detail = false,
+  initialPhoto,
+}: {
+  product: Product;
+  detail?: boolean;
+  initialPhoto?: string | undefined;
+}) {
+  const photos = productPhotoSources(product);
+  const [selected, selectPhoto] = useState(initialPhoto);
   const active = selected && photos.includes(selected) ? selected : photos[0];
 
   return (
@@ -208,14 +220,20 @@ function PreviewDetails({ product }: { product: Product }) {
   );
 }
 
-export function ProductPreview({ product }: { product: Product }) {
+export function ProductPreview({
+  product,
+  initialPhoto,
+}: {
+  product: Product;
+  initialPhoto?: string | undefined;
+}) {
   return (
     <DialogContent className="bloom-dialog quick-view">
       <DialogTitle>{product.name}</DialogTitle>
       <div className="quick-view-scroll">
         <div className="quick-view-body">
           <div className="quick-view-photos">
-            <ProductPhotos product={product} />
+            <ProductPhotos product={product} initialPhoto={initialPhoto} />
             {product.video && (
               <video
                 className="product-video"
@@ -246,22 +264,75 @@ export function ProductCard({
   index: number;
   eager: boolean;
 }) {
+  const photos = productPhotoSources(product).slice(
+    0,
+    product.slug === "wrapped-tulips-assorted-colours" ? 1 : 3,
+  );
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
+  const media = useRef<HTMLDivElement>(null);
+  const previewOpen = useRef(false);
+  const photoIndex = photos[selectedPhoto] ? selectedPhoto : 0;
+  const activePhoto = photos[photoIndex];
+  const photoCount = photos.length;
+
+  useEffect(() => {
+    const element = media.current;
+    if (!autoplay || photoCount < 2 || !element || typeof IntersectionObserver === "undefined")
+      return;
+
+    const card = element.closest("article");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearInterval(timer);
+        if (!entry?.isIntersecting || entry.intersectionRatio < 0.5) return;
+        timer = window.setInterval(() => {
+          if (
+            !document.hidden &&
+            !reducedMotion.matches &&
+            !previewOpen.current &&
+            !card?.matches(":hover, :focus-within")
+          ) {
+            setSelectedPhoto((current) => (current + 1) % photoCount);
+          }
+        }, 4500);
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [autoplay, photoCount]);
+
+  function movePhoto(direction: number) {
+    setAutoplay(false);
+    setSelectedPhoto((photoIndex + direction + photos.length) % photos.length);
+  }
   const selectItem = () =>
     trackBloomEvent("select_item", {
       ecommerce: { item_list_id: listId, items: [{ ...analyticsItem(product), index }] },
     });
   const photo = (
     <ProductImage
-      src={product.image_url}
-      alt={product.image_alt?.trim() || product.name}
-      eager={eager}
-      preview={product.imagePreview}
+      src={activePhoto}
+      alt={
+        photoIndex === 0
+          ? product.image_alt?.trim() || product.name
+          : `${product.name}, product photo ${photoIndex + 1}`
+      }
+      eager={eager && photoIndex === 0}
+      preview={activePhoto === product.image_url ? product.imagePreview : undefined}
       sizes={cardImageSizes}
     />
   );
   return (
     <Dialog
       onOpenChange={(open) => {
+        previewOpen.current = open;
         if (open) trackBloomEvent("view_item", { ecommerce: { items: [analyticsItem(product)] } });
       }}
     >
@@ -270,7 +341,7 @@ export function ProductCard({
         data-product-category={product.category}
         data-product-slug={product.slug}
       >
-        <div className="product-media">
+        <div className="product-media" ref={media}>
           <DialogTrigger asChild>
             <button
               type="button"
@@ -281,6 +352,34 @@ export function ProductCard({
               {photo}
             </button>
           </DialogTrigger>
+          {photos.length > 1 && (
+            <div
+              className="product-photo-controls"
+              role="group"
+              aria-label={`${product.name} photos`}
+            >
+              <button type="button" aria-label="Previous photo" onClick={() => movePhoto(-1)}>
+                <ChevronLeft size={18} aria-hidden="true" />
+              </button>
+              <span className="sr-only" aria-live={autoplay ? "off" : "polite"}>
+                Photo {photoIndex + 1} of {photos.length}
+              </span>
+              <button
+                type="button"
+                className="product-photo-dots"
+                aria-label={autoplay ? "Pause automatic photos" : "Play automatic photos"}
+                title={autoplay ? "Pause automatic photos" : "Play automatic photos"}
+                onClick={() => setAutoplay((playing) => !playing)}
+              >
+                {photos.map((src, index) => (
+                  <span key={src} data-current={index === photoIndex} aria-hidden="true" />
+                ))}
+              </button>
+              <button type="button" aria-label="Next photo" onClick={() => movePhoto(1)}>
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          )}
           {product.is_demo ? (
             <span className="pill product-photo-pill">Illustration</span>
           ) : (
@@ -333,7 +432,7 @@ export function ProductCard({
           </div>
         </div>
       </article>
-      <ProductPreview product={product} />
+      <ProductPreview product={product} initialPhoto={activePhoto} />
     </Dialog>
   );
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { App, categoryRedirect, galleryRedirect, resolvePage } from "@/app";
 import { BloomShell } from "@/components/bloom-shell";
 import { Contact } from "@/components/bloom-content";
 import { Gallery } from "@/components/bloom-gallery";
-import { ProductPhotos } from "@/components/bloom-products";
+import { ProductCard, ProductPhotos } from "@/components/bloom-products";
 import type { StoreData } from "@/lib/bloom-api";
 import { studioCollection, withStudioCollection } from "@/lib/bloom-collection";
 import { bouquetBuilderEnabled, matchesProductCategory, matchesProductColours } from "@/lib/bloom";
@@ -156,7 +156,7 @@ describe("App routing", () => {
     expect(screen.getByRole("heading", { name: "Handmade Bouquets" })).toBeInTheDocument();
   });
 
-  it("opens the homepage-style product popup from a bouquet photo or View gift button", () => {
+  it("cycles bouquet card photos and opens the popup on the selected photo", () => {
     const product = catalogue.products.find(({ slug }) => slug === "royal-blue-tulip-bouquet")!;
     render(
       <MemoryRouter initialEntries={["/bouquets"]}>
@@ -164,16 +164,72 @@ describe("App routing", () => {
       </MemoryRouter>,
     );
     const card = within(screen.getAllByRole("article")[0]!);
+    fireEvent.click(card.getByRole("button", { name: "Next photo" }));
+    expect(card.getByRole("img")).toHaveAttribute("src", product.images[0]);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     fireEvent.click(card.getByRole("button", { name: "View " + product.name }));
     let popup = screen.getByRole("dialog", { name: product.name });
-    expect(within(popup).getByAltText(product.image_alt!)).toHaveAttribute("src", product.image_url);
+    expect(within(popup).getByAltText(product.name + ", product photo 2")).toHaveAttribute(
+      "src",
+      product.images[0],
+    );
     fireEvent.click(within(popup).getByRole("button", { name: "Close" }));
+    fireEvent.click(card.getByRole("button", { name: "Previous photo" }));
     fireEvent.click(card.getByRole("button", { name: "View gift" }));
     popup = screen.getByRole("dialog", { name: product.name });
+    expect(within(popup).getByAltText(product.image_alt!)).toHaveAttribute(
+      "src",
+      product.image_url,
+    );
     expect(within(popup).getByRole("link", { name: "Enquire about this gift" })).toHaveAttribute(
       "href",
       "/contact?gift=" + product.slug,
     );
+  });
+
+  it("rotates a visible product card and stops when an arrow is used", () => {
+    const product = catalogue.products.find(({ slug }) => slug === "royal-blue-tulip-bouquet")!;
+    let onIntersection: IntersectionObserverCallback;
+    class CardObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        onIntersection = callback;
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", CardObserver);
+    vi.useFakeTimers();
+    const visibility = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    try {
+      const { unmount } = render(
+        <MemoryRouter>
+          <ProductCard product={product} listId="bouquets" index={0} eager={false} />
+        </MemoryRouter>,
+      );
+      act(() => {
+        vi.advanceTimersByTime(4500);
+      });
+      expect(screen.getByRole("img")).toHaveAttribute("src", product.image_url);
+      act(() => {
+        onIntersection!(
+          [{ isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        );
+        vi.advanceTimersByTime(4500);
+      });
+      expect(screen.getByRole("img")).toHaveAttribute("src", product.images[0]);
+      fireEvent.click(screen.getByRole("button", { name: "Previous photo" }));
+      act(() => {
+        vi.advanceTimersByTime(9000);
+      });
+      expect(screen.getByRole("img")).toHaveAttribute("src", product.image_url);
+      expect(screen.getByRole("button", { name: "Play automatic photos" })).toBeInTheDocument();
+      unmount();
+    } finally {
+      visibility.mockRestore();
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("keeps the bouquet builder URL usable when the builder is paused", () => {
@@ -222,7 +278,7 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(35);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(79);
+    expect(new Set(photos).size).toBe(86);
   });
 
   it("keeps both royal blue tulip bouquet photos on the same product", () => {
@@ -231,6 +287,19 @@ describe("App routing", () => {
     expect(bouquet.image_url).toContain("/collection/royal-blue-tulip-bouquet.jpg");
     expect(bouquet.images).toEqual([
       expect.stringContaining("/collection/royal-blue-tulip-bouquet-angle.jpg"),
+    ]);
+  });
+
+  it("groups the extra bouquet and pooja aasan photos under their existing products", () => {
+    const bouquet = studioCollection.find(({ slug }) => slug === "blue-lily-photo-bouquet")!;
+    const aasan = studioCollection.find(({ slug }) => slug === "pearl-trimmed-floral-rangoli")!;
+    expect(bouquet.images).toEqual([
+      expect.stringContaining("/collection/blue-lily-photo-bouquet-close-up.jpg"),
+      expect.stringContaining("/collection/blue-lily-photo-bouquet-handheld.jpg"),
+    ]);
+    expect(aasan.images).toEqual([
+      expect.stringContaining("/collection/pearl-trimmed-floral-rangoli-outdoor.jpg"),
+      expect.stringContaining("/collection/pearl-trimmed-floral-pooja-aasan-with-idol.jpg"),
     ]);
   });
 
@@ -265,20 +334,28 @@ describe("App routing", () => {
   });
 
   it("shows homepage collection gifts in their requested positions with their photos", () => {
-    const { container } = render(
+    const markup = document.createElement("div");
+    markup.innerHTML = renderToStaticMarkup(
       <MemoryRouter>
         <BloomShell store={catalogue} refreshStore={async () => {}}>
           <Gallery embedded />
         </BloomShell>
       </MemoryRouter>,
     );
-    const collection = within(container.querySelector<HTMLElement>("#collection")!);
-    expect(collection.getByRole("heading", { name: "Find a bloom to give." })).toBeInTheDocument();
+    const section = markup.querySelector<HTMLElement>("#collection")!;
+    const collection = within(section);
+    expect(collection.getByRole("heading", { name: "Find a bloom to give." })).toHaveTextContent(
+      "Find a bloom to give.",
+    );
     expect(collection.getByRole("link", { name: "Car Dashboard Pots" })).toHaveAttribute(
       "href",
       "/car-dashboard-pots",
     );
-    const cards = collection.getAllByRole("article");
+    const cards = section.querySelectorAll("article");
+    expect(cards[0]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
+    expect(cards[1]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
+    expect(cards[4]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
+    expect(cards[21]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
     const gifts = [
       [
         0,
@@ -286,9 +363,9 @@ describe("App routing", () => {
         "wrapped-tulips-assorted-colours",
         "wrapped-tulip-colour-gallery",
       ],
-      [1, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
-      [2, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
-      [3, "Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
+      [1, "Personalised Blue Lily Photo Bouquet", "blue-lily-photo-bouquet"],
+      [2, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
+      [3, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
       [4, "Wrapped Chocolate Brown Tulip", "wrapped-tulip-chocolate-brown"],
       [5, "Wrapped Ivory and Blush Tulip", "wrapped-tulip-ivory-blush"],
       [6, "Wrapped Pink and Lavender Tulip", "wrapped-tulip-pink-lavender"],
@@ -304,6 +381,9 @@ describe("App routing", () => {
       [16, "Red and Lavender Tulip Keychain", "red-lavender-tulip-keychain"],
       [17, "Pink and Yellow Tulip Bow Keychain", "pink-yellow-tulip-bow-keychain"],
       [18, "Chocolate Brown Lily Keychain", "chocolate-brown-lily-keychain"],
+      [19, "Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
+      [20, "Red Hibiscus Stem", "red-hibiscus-stem"],
+      [21, "Pearl-Trimmed Floral Pooja Aasan", "pearl-trimmed-floral-rangoli"],
     ] as const;
     gifts.forEach(([index, name, slug, photo = slug]) => {
       const card = within(cards[index]!);

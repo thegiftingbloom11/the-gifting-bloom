@@ -23,6 +23,13 @@ import yellowTulip from "@/assets/collection/wrapped-tulip-yellow.jpg";
 import tulipColourGallery from "@/assets/collection/wrapped-tulip-colour-gallery.jpg";
 import royalBlueTulipBouquet from "@/assets/collection/royal-blue-tulip-bouquet.jpg";
 import royalBlueTulipBouquetAngle from "@/assets/collection/royal-blue-tulip-bouquet-angle.jpg";
+import blueLilyPhotoBouquet from "@/assets/collection/blue-lily-photo-bouquet.jpg";
+import blueLilyPhotoBouquetCloseUp from "@/assets/collection/blue-lily-photo-bouquet-close-up.jpg";
+import blueLilyPhotoBouquetHandheld from "@/assets/collection/blue-lily-photo-bouquet-handheld.jpg";
+import redHibiscusStem from "@/assets/collection/red-hibiscus-stem.jpg";
+import pearlTrimmedFloralRangoli from "@/assets/collection/pearl-trimmed-floral-rangoli.jpg";
+import pearlTrimmedFloralRangoliOutdoor from "@/assets/collection/pearl-trimmed-floral-rangoli-outdoor.jpg";
+import poojaAasanWithIdol from "@/assets/collection/pearl-trimmed-floral-pooja-aasan-with-idol.jpg";
 import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
 import redLavenderTulipKeychain from "@/assets/collection/red-lavender-tulip-keychain.jpg";
 import pinkYellowTulipBowKeychain from "@/assets/collection/pink-yellow-tulip-bow-keychain.jpg";
@@ -256,6 +263,15 @@ export const studioCollection = [
     ["Blush", "Blue", "Gold"],
     "A single pink lily in blue wrapping with a gold bow.",
     [occasions[0], occasions[1], occasions[2], occasions[7]],
+  ),
+  studioProduct(
+    redHibiscusStem,
+    "red-hibiscus-stem",
+    "Red Hibiscus Stem",
+    "single-flowers",
+    ["Rose", "Gold", "Sage"],
+    "A single handmade red hibiscus with yellow stamens and a bright green stem.",
+    [occasions[0], occasions[1], occasions[6], occasions[7]],
   ),
   studioProduct(
     singleSunflower,
@@ -515,6 +531,16 @@ export const studioCollection = [
     [royalBlueTulipBouquetAngle],
   ),
   studioProduct(
+    blueLilyPhotoBouquet,
+    "blue-lily-photo-bouquet",
+    "Personalised Blue Lily Photo Bouquet",
+    "bouquets",
+    ["Blue", "Ivory", "Sage", "Gold"],
+    "Handmade blue lilies and an evil-eye accent, arranged with three photo prints and a sheer gold bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[7]],
+    [blueLilyPhotoBouquetCloseUp, blueLilyPhotoBouquetHandheld],
+  ),
+  studioProduct(
     magentaLilyBouquet,
     "magenta-lily-bouquet",
     "Magenta Lily and Daisy Bouquet",
@@ -551,6 +577,16 @@ export const studioCollection = [
     "A pair of red and green wall hangings with gold Shubh Labh lettering and pearl tassels.",
     [occasions[6], occasions[7]],
     [shubhLabhHangingsAngle],
+  ),
+  studioProduct(
+    pearlTrimmedFloralRangoli,
+    "pearl-trimmed-floral-rangoli",
+    "Pearl-Trimmed Floral Pooja Aasan",
+    "festive-decor",
+    ["Rose", "Gold", "Sage", "Ivory"],
+    "A handmade floral aasan for placing a deity idol during pooja, with magenta petals, green leaves and a pearl-trimmed yellow centre.",
+    [occasions[6], occasions[7]],
+    [pearlTrimmedFloralRangoliOutdoor, poojaAasanWithIdol],
   ),
   studioProduct(
     magentaLimeGoldDiyaHolders,
