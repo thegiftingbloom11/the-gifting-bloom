@@ -278,7 +278,35 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(35);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(86);
+    expect(new Set(photos).size).toBe(89);
+  });
+
+  it("shows the ivory-wrap sunflower bouquet carousel in the requested order", () => {
+    const bouquet = studioCollection.find(
+      ({ slug }) => slug === "sunflower-daisy-bouquet-ivory-wrap",
+    )!;
+    expect(bouquet.category).toBe("bouquets");
+    render(
+      <MemoryRouter>
+        <ProductCard product={bouquet} listId="bouquets" index={0} eager={false} />
+      </MemoryRouter>,
+    );
+    const next = screen.getByRole("button", { name: "Next photo" });
+    const photo = screen.getByRole("img");
+    expect(photo).toHaveAttribute(
+      "src",
+      expect.stringContaining("/collection/sunflower-daisy-bouquet-ivory-wrap.jpg"),
+    );
+    fireEvent.click(next);
+    expect(photo).toHaveAttribute(
+      "src",
+      expect.stringContaining("/collection/sunflower-daisy-bouquet-ivory-wrap-close-up.jpg"),
+    );
+    fireEvent.click(next);
+    expect(photo).toHaveAttribute(
+      "src",
+      expect.stringContaining("/collection/sunflower-daisy-bouquet-ivory-wrap-angle.jpg"),
+    );
   });
 
   it("keeps both royal blue tulip bouquet photos on the same product", () => {

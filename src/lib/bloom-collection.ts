@@ -5,6 +5,9 @@ import lavenderBouquet from "@/assets/collection/lavender-bouquet.jpg";
 import blueLilyBouquet from "@/assets/collection/blue-lily-bouquet.jpg";
 import burgundyLilyBouquet from "@/assets/collection/burgundy-lily-bouquet.jpg";
 import sunflowerAndDaisyBouquet from "@/assets/collection/sunflower-and-daisy-bouquet.jpg";
+import sunflowerDaisyBouquetIvoryWrap from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap.jpg";
+import sunflowerDaisyBouquetIvoryWrapCloseUp from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-close-up.jpg";
+import sunflowerDaisyBouquetIvoryWrapAngle from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-angle.jpg";
 import wrappedPinkLily from "@/assets/collection/wrapped-pink-lily.jpg";
 import singleSunflower from "@/assets/collection/single-sunflower.jpg";
 import wrappedBurgundyLily from "@/assets/collection/wrapped-burgundy-lily.jpg";
@@ -254,6 +257,16 @@ export const studioCollection = [
     ["Gold", "Ivory", "Blue"],
     "A sunflower and white daisies in black and blue wrapping.",
     [occasions[1], occasions[4], occasions[5], occasions[7]],
+  ),
+  studioProduct(
+    sunflowerDaisyBouquetIvoryWrap,
+    "sunflower-daisy-bouquet-ivory-wrap",
+    "Sunflower and Daisy Bouquet in Ivory Wrap",
+    "bouquets",
+    ["Gold", "Ivory", "Sage", "Brown"],
+    "Three handmade sunflowers and white daisies in gold-edged ivory wrapping, tied with a sheer bow.",
+    [occasions[1], occasions[4], occasions[5], occasions[7]],
+    [sunflowerDaisyBouquetIvoryWrapCloseUp, sunflowerDaisyBouquetIvoryWrapAngle],
   ),
   studioProduct(
     wrappedPinkLily,
