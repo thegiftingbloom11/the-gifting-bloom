@@ -30,10 +30,10 @@ import blueLilyPhotoBouquet from "@/assets/collection/blue-lily-photo-bouquet.jp
 import blueLilyPhotoBouquetCloseUp from "@/assets/collection/blue-lily-photo-bouquet-close-up.jpg";
 import blueLilyPhotoBouquetHandheld from "@/assets/collection/blue-lily-photo-bouquet-handheld.jpg";
 import redHibiscusStem from "@/assets/collection/red-hibiscus-stem.jpg";
+import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
 import pearlTrimmedFloralRangoli from "@/assets/collection/pearl-trimmed-floral-rangoli.jpg";
 import pearlTrimmedFloralRangoliOutdoor from "@/assets/collection/pearl-trimmed-floral-rangoli-outdoor.jpg";
 import poojaAasanWithIdol from "@/assets/collection/pearl-trimmed-floral-pooja-aasan-with-idol.jpg";
-import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
 import redLavenderTulipKeychain from "@/assets/collection/red-lavender-tulip-keychain.jpg";
 import pinkYellowTulipBowKeychain from "@/assets/collection/pink-yellow-tulip-bow-keychain.jpg";
 import chocolateBrownLilyKeychain from "@/assets/collection/chocolate-brown-lily-keychain.jpg";
@@ -350,15 +350,6 @@ export const studioCollection = [
     [occasions[0], occasions[1], occasions[2], occasions[7]],
   ),
   studioProduct(
-    cherryKeychain,
-    "cherry-keychain",
-    "Cherry Keychain",
-    "keychains",
-    ["Rose", "Sage"],
-    "Two burgundy cherries with green stems on a gold-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-  ),
-  studioProduct(
     tulipKeychain,
     "tulip-keychain",
     "Tulip Keychain",
@@ -383,15 +374,6 @@ export const studioCollection = [
     "keychains",
     ["Lavender", "Sage"],
     "Two lavender sprigs on a silver-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-  ),
-  studioProduct(
-    redCherryKeychain,
-    "red-cherry-keychain",
-    "Red Cherry Keychain",
-    "keychains",
-    ["Rose", "Sage"],
-    "Two bright red cherries with looped green stems on a silver-tone keyring.",
     [occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
@@ -605,6 +587,7 @@ export const studioCollection = [
     ["Rose", "Sage", "Gold"],
     "A playful pair of red cherries with a green bow and gold-tone keyring.",
     [occasions[1], occasions[3], occasions[7]],
+    [cherryKeychain, redCherryKeychain],
   ),
   studioProduct(
     pinkFlowerKeychain,

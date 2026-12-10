@@ -55,7 +55,7 @@ const assortedTulipsSlug = "wrapped-tulips-assorted-colours";
 const photoBouquetSlug = "blue-lily-photo-bouquet";
 const newGiftSlugs = [
   "royal-blue-tulip-bouquet",
-  "red-cherry-keychain",
+  "cherry-bow-keychain",
   "red-lavender-tulip-keychain",
   "pink-yellow-tulip-bow-keychain",
   "chocolate-brown-lily-keychain",

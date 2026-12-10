@@ -276,7 +276,7 @@ describe("App routing", () => {
     expect(studioCollection.every((product) => product.image_url && !product.is_demo)).toBe(true);
     expect(
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
-    ).toHaveLength(40);
+    ).toHaveLength(38);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
     expect(new Set(photos).size).toBe(95);
   });
@@ -405,7 +405,7 @@ describe("App routing", () => {
       [12, "Sunflower and Daisy Bouquet with Gold Bow", "sunflower-daisy-bouquet-gold-bow"],
       [13, "Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
       [14, "Royal Blue Tulip Bouquet", "royal-blue-tulip-bouquet"],
-      [15, "Red Cherry Keychain", "red-cherry-keychain"],
+      [15, "Cherry Bow Keychain", "cherry-bow-keychain"],
       [16, "Red and Lavender Tulip Keychain", "red-lavender-tulip-keychain"],
       [17, "Pink and Yellow Tulip Bow Keychain", "pink-yellow-tulip-bow-keychain"],
       [18, "Chocolate Brown Lily Keychain", "chocolate-brown-lily-keychain"],
