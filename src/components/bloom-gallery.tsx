@@ -62,6 +62,11 @@ const newGiftSlugs = [
   photoBouquetSlug,
   "red-hibiscus-stem",
   "pearl-trimmed-floral-rangoli",
+  "red-fruit-keychain",
+  "blue-evil-eye-keychain",
+  "cherry-bow-keychain",
+  "pink-flower-keychain",
+  "brown-blue-flower-keychain",
 ];
 const newGifts = new Set(newGiftSlugs);
 
