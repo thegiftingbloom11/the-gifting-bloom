@@ -276,9 +276,9 @@ describe("App routing", () => {
     expect(studioCollection.every((product) => product.image_url && !product.is_demo)).toBe(true);
     expect(
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
-    ).toHaveLength(35);
+    ).toHaveLength(40);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(89);
+    expect(new Set(photos).size).toBe(95);
   });
 
   it("shows the ivory-wrap sunflower bouquet carousel in the requested order", () => {

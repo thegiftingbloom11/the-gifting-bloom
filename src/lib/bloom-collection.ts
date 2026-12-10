@@ -70,6 +70,12 @@ import burgundyPearlDiyaHolders from "@/assets/collection/burgundy-pearl-diya-ho
 import pearlFlowerKeychain from "@/assets/collection/pearl-flower-keychain.jpg";
 import layeredIvoryBurgundyDiyaHolders from "@/assets/collection/layered-ivory-burgundy-diya-holders.jpg";
 import pearlFlowerKeychainAngle from "@/assets/collection/pearl-flower-keychain-angle.jpg";
+import redFruitKeychain from "@/assets/collection/red-fruit-keychain.jpg";
+import blueEvilEyeKeychain from "@/assets/collection/blue-evil-eye-keychain.jpg";
+import blueEvilEyeKeychainAngle from "@/assets/collection/blue-evil-eye-keychain-angle.jpg";
+import cherryBowKeychain from "@/assets/collection/cherry-bow-keychain.jpg";
+import pinkFlowerKeychain from "@/assets/collection/pink-flower-keychain.jpg";
+import brownBlueFlowerKeychain from "@/assets/collection/brown-blue-flower-keychain.jpg";
 import shubhLabhHangings from "@/assets/collection/shubh-labh-hangings.jpg";
 import twinSunflowerDashboardPot from "@/assets/collection/twin-sunflower-dashboard-pot.jpg";
 import pinkPearlDiyaHolders from "@/assets/collection/pink-pearl-diya-holders.jpg";
@@ -571,6 +577,52 @@ export const studioCollection = [
     "A bright pink flower and pearl loop on a silver-tone keyring.",
     [occasions[1], occasions[3], occasions[7]],
     [pearlFlowerKeychainAngle],
+  ),
+  studioProduct(
+    redFruitKeychain,
+    "red-fruit-keychain",
+    "Red Fruit Keychain",
+    "keychains",
+    ["Rose", "Sage", "Gold"],
+    "A handmade red fruit charm with a bright green stem on a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    blueEvilEyeKeychain,
+    "blue-evil-eye-keychain",
+    "Blue Evil Eye Keychain",
+    "keychains",
+    ["Blue", "Ivory", "Brown"],
+    "A soft handmade blue evil-eye charm with layered rings and a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+    [blueEvilEyeKeychainAngle],
+  ),
+  studioProduct(
+    cherryBowKeychain,
+    "cherry-bow-keychain",
+    "Cherry Bow Keychain",
+    "keychains",
+    ["Rose", "Sage", "Gold"],
+    "A playful pair of red cherries with a green bow and gold-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    pinkFlowerKeychain,
+    "pink-flower-keychain",
+    "Pink Flower Keychain",
+    "keychains",
+    ["Blush", "Rose", "Gold"],
+    "A soft pink handmade flower charm on a gold-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    brownBlueFlowerKeychain,
+    "brown-blue-flower-keychain",
+    "Brown and Blue Flower Keychain",
+    "keychains",
+    ["Brown", "Blue", "Gold"],
+    "A chocolate-brown flower with a blue centre on a gold-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
     twinSunflowerDashboardPot,
