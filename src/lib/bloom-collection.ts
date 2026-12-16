@@ -8,6 +8,9 @@ import sunflowerAndDaisyBouquet from "@/assets/collection/sunflower-and-daisy-bo
 import sunflowerDaisyBouquetIvoryWrap from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap.jpg";
 import sunflowerDaisyBouquetIvoryWrapCloseUp from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-close-up.jpg";
 import sunflowerDaisyBouquetIvoryWrapAngle from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-angle.jpg";
+import mixedLilyTulipBouquet from "@/assets/collection/mixed-lily-tulip-bouquet.jpg";
+import mixedLilyTulipBouquetWoodenDoor from "@/assets/collection/mixed-lily-tulip-bouquet-wooden-door.jpg";
+import mixedLilyTulipBouquetBeige from "@/assets/collection/mixed-lily-tulip-bouquet-beige.jpg";
 import wrappedPinkLily from "@/assets/collection/wrapped-pink-lily.jpg";
 import singleSunflower from "@/assets/collection/single-sunflower.jpg";
 import wrappedBurgundyLily from "@/assets/collection/wrapped-burgundy-lily.jpg";
@@ -273,6 +276,16 @@ export const studioCollection = [
     "Three handmade sunflowers and white daisies in gold-edged ivory wrapping, tied with a sheer bow.",
     [occasions[1], occasions[4], occasions[5], occasions[7]],
     [sunflowerDaisyBouquetIvoryWrapCloseUp, sunflowerDaisyBouquetIvoryWrapAngle],
+  ),
+  studioProduct(
+    mixedLilyTulipBouquet,
+    "mixed-lily-tulip-bouquet",
+    "Mixed Lily and Tulip Bouquet",
+    "bouquets",
+    ["Gold", "Lavender", "Blush", "Ivory"],
+    "A bright yellow lily with purple, pink and yellow flowers in lilac wrapping, finished with a sheer bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[7]],
+    [mixedLilyTulipBouquetWoodenDoor, mixedLilyTulipBouquetBeige],
   ),
   studioProduct(
     wrappedPinkLily,

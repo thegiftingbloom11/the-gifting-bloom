@@ -83,6 +83,7 @@ const homepageCardPositions = [
   ["wrapped-tulip-yellow", 11],
   ["sunflower-daisy-bouquet-gold-bow", 12],
   ["sunflower-daisy-bouquet-pink-mesh", 13],
+  ["mixed-lily-tulip-bouquet", 2],
   ...newGiftSlugs
     .map((slug, index) => [slug, 14 + index] as const)
     .filter(([slug]) => slug !== photoBouquetSlug),
