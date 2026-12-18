@@ -895,15 +895,15 @@ button.swatch[aria-pressed="true"] {
   z-index: 20;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 14px 11px 11px;
+  gap: 5px;
+  padding: 8px 11px 8px 9px;
   border: 1px solid var(--plum);
   border-left: 0;
   border-radius: 0 999px 999px 0;
   background: var(--paper);
   color: var(--plum);
   box-shadow: 0 6px 25px #263e3326;
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 .floating-catalogue:hover {

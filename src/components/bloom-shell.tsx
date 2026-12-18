@@ -131,7 +131,7 @@ export function BloomShell({
             onClick={() => trackBloomEvent("contact_click", { contact_method: "catalogue" })}
           >
             <Download size={18} aria-hidden="true" />
-            <span>Download catalogue</span>
+            <span>Catalogue</span>
           </a>
         </>
       )}
