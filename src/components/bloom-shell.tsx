@@ -1,6 +1,14 @@
 import { Link } from "./bloom-navigation";
 import { useLocation } from "react-router";
-import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Download,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { createContext, useContext, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import {
@@ -114,6 +122,17 @@ export function BloomShell({
               <WhatsAppIcon />
             </a>
           )}
+          <a
+            className="floating-catalogue"
+            href="/the-gifting-bloom-catalogue.pdf"
+            download="The-Gifting-Bloom-Catalogue.pdf"
+            aria-label="Download catalogue"
+            title="Download catalogue"
+            onClick={() => trackBloomEvent("contact_click", { contact_method: "catalogue" })}
+          >
+            <Download size={18} aria-hidden="true" />
+            <span>Download catalogue</span>
+          </a>
         </>
       )}
     </StoreContext.Provider>

@@ -888,6 +888,29 @@ button.swatch[aria-pressed="true"] {
 .floating-chat:hover {
   background: #12653d;
 }
+.floating-catalogue {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px 11px 11px;
+  border: 1px solid var(--plum);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: var(--paper);
+  color: var(--plum);
+  box-shadow: 0 6px 25px #263e3326;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+.floating-catalogue:hover {
+  background: var(--plum);
+  color: var(--paper);
+}
 .whatsapp-mark {
   display: grid;
   place-items: center;
@@ -1898,6 +1921,15 @@ progress {
   .floating-chat {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .floating-catalogue {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
+    padding-right: 11px;
+  }
+  .floating-catalogue span {
+    display: none;
   }
 
   .section-heading {
