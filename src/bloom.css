@@ -890,7 +890,7 @@ button.swatch[aria-pressed="true"] {
 }
 .floating-catalogue {
   position: fixed;
-  left: 0;
+  left: max(10px, env(safe-area-inset-left));
   bottom: 20px;
   z-index: 20;
   display: inline-flex;
@@ -898,8 +898,7 @@ button.swatch[aria-pressed="true"] {
   gap: 5px;
   padding: 8px 11px 8px 9px;
   border: 1px solid var(--plum);
-  border-left: 0;
-  border-radius: 0 999px 999px 0;
+  border-radius: 999px;
   background: var(--paper);
   color: var(--plum);
   box-shadow: 0 6px 25px #263e3326;
