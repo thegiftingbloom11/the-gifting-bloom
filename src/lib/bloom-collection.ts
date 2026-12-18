@@ -11,6 +11,10 @@ import sunflowerDaisyBouquetIvoryWrapAngle from "@/assets/collection/sunflower-d
 import mixedLilyTulipBouquet from "@/assets/collection/mixed-lily-tulip-bouquet.jpg";
 import mixedLilyTulipBouquetWoodenDoor from "@/assets/collection/mixed-lily-tulip-bouquet-wooden-door.jpg";
 import mixedLilyTulipBouquetBeige from "@/assets/collection/mixed-lily-tulip-bouquet-beige.jpg";
+import redPearlFlowerBouquet from "@/assets/collection/red-pearl-flower-bouquet.jpg";
+import redPearlFlowerBouquetWhite from "@/assets/collection/red-pearl-flower-bouquet-white.jpg";
+import redPearlFlowerBouquetDoor from "@/assets/collection/red-pearl-flower-bouquet-door.jpg";
+import redPearlFlowerBouquetBeige from "@/assets/collection/red-pearl-flower-bouquet-beige.jpg";
 import wrappedPinkLily from "@/assets/collection/wrapped-pink-lily.jpg";
 import singleSunflower from "@/assets/collection/single-sunflower.jpg";
 import wrappedBurgundyLily from "@/assets/collection/wrapped-burgundy-lily.jpg";
@@ -286,6 +290,16 @@ export const studioCollection = [
     "A bright yellow lily with purple, pink and yellow flowers in lilac wrapping, finished with a sheer bow.",
     [occasions[0], occasions[1], occasions[2], occasions[7]],
     [mixedLilyTulipBouquetWoodenDoor, mixedLilyTulipBouquetBeige],
+  ),
+  studioProduct(
+    redPearlFlowerBouquet,
+    "red-pearl-flower-bouquet",
+    "Red Pearl Flower Bouquet",
+    "bouquets",
+    ["Rose", "Plum", "Gold", "Ivory"],
+    "A lush bouquet of red pearl-centered flowers in black and gold wrapping, finished with a sheer bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[7]],
+    [redPearlFlowerBouquetWhite, redPearlFlowerBouquetDoor, redPearlFlowerBouquetBeige],
   ),
   studioProduct(
     wrappedPinkLily,

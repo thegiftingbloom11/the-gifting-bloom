@@ -278,7 +278,7 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(38);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(98);
+    expect(new Set(photos).size).toBe(102);
   });
 
   it("shows the ivory-wrap sunflower bouquet carousel in the requested order", () => {
@@ -380,10 +380,20 @@ describe("App routing", () => {
       "/car-dashboard-pots",
     );
     const cards = section.querySelectorAll("article");
-    expect(cards[0]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
-    expect(cards[1]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
-    expect(cards[4]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
-    expect(cards[21]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
+    const cardFor = (slug: string) =>
+      section.querySelector(`article[data-product-slug="${slug}"]`)!;
+    expect(
+      cardFor("wrapped-tulips-assorted-colours").querySelector('button[aria-label="Next photo"]'),
+    ).toBeNull();
+    expect(
+      cardFor("blue-lily-photo-bouquet").querySelector('button[aria-label="Next photo"]'),
+    ).not.toBeNull();
+    expect(
+      cardFor("wrapped-tulip-chocolate-brown").querySelector('button[aria-label="Next photo"]'),
+    ).toBeNull();
+    expect(
+      cardFor("pearl-trimmed-floral-rangoli").querySelector('button[aria-label="Next photo"]'),
+    ).not.toBeNull();
     const gifts = [
       [
         0,
@@ -393,6 +403,7 @@ describe("App routing", () => {
       ],
       [1, "Personalised Blue Lily Photo Bouquet", "blue-lily-photo-bouquet"],
       [2, "Mixed Lily and Tulip Bouquet", "mixed-lily-tulip-bouquet"],
+      [3, "Red Pearl Flower Bouquet", "red-pearl-flower-bouquet"],
       [2, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
       [3, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
       [4, "Wrapped Chocolate Brown Tulip", "wrapped-tulip-chocolate-brown"],
