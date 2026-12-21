@@ -278,7 +278,7 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(38);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(102);
+    expect(new Set(photos).size).toBe(111);
   });
 
   it("shows the ivory-wrap sunflower bouquet carousel in the requested order", () => {

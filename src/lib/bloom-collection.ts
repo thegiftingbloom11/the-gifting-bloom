@@ -15,6 +15,15 @@ import redPearlFlowerBouquet from "@/assets/collection/red-pearl-flower-bouquet.
 import redPearlFlowerBouquetWhite from "@/assets/collection/red-pearl-flower-bouquet-white.jpg";
 import redPearlFlowerBouquetDoor from "@/assets/collection/red-pearl-flower-bouquet-door.jpg";
 import redPearlFlowerBouquetBeige from "@/assets/collection/red-pearl-flower-bouquet-beige.jpg";
+import personalisedPhotoLilyBouquet from "@/assets/collection/personalised-photo-lily-bouquet.jpg";
+import personalisedPhotoLilyBouquetDetail from "@/assets/collection/personalised-photo-lily-bouquet-detail.jpg";
+import personalisedPhotoLilyBouquetCloseUp from "@/assets/collection/personalised-photo-lily-bouquet-close-up.jpg";
+import personalisedPhotoLilyBouquetDoor from "@/assets/collection/personalised-photo-lily-bouquet-door.jpg";
+import personalisedPhotoLilyBouquetHandheld from "@/assets/collection/personalised-photo-lily-bouquet-handheld.jpg";
+import chocolateCandyLilyBouquet from "@/assets/collection/chocolate-candy-lily-bouquet.jpg";
+import chocolateCandyLilyBouquetCloseUp from "@/assets/collection/chocolate-candy-lily-bouquet-close-up.jpg";
+import chocolateCandyLilyBouquetBeige from "@/assets/collection/chocolate-candy-lily-bouquet-beige.jpg";
+import chocolateCandyLilyBouquetFull from "@/assets/collection/chocolate-candy-lily-bouquet-full.jpg";
 import wrappedPinkLily from "@/assets/collection/wrapped-pink-lily.jpg";
 import singleSunflower from "@/assets/collection/single-sunflower.jpg";
 import wrappedBurgundyLily from "@/assets/collection/wrapped-burgundy-lily.jpg";
@@ -300,6 +309,35 @@ export const studioCollection = [
     "A lush bouquet of red pearl-centered flowers in black and gold wrapping, finished with a sheer bow.",
     [occasions[0], occasions[1], occasions[2], occasions[7]],
     [redPearlFlowerBouquetWhite, redPearlFlowerBouquetDoor, redPearlFlowerBouquetBeige],
+  ),
+  studioProduct(
+    personalisedPhotoLilyBouquet,
+    "personalised-photo-lily-bouquet",
+    "Personalised Photo Lily Bouquet",
+    "bouquets",
+    ["Lavender", "Ivory", "Blush", "Sage"],
+    "A handmade lavender lily bouquet featuring three treasured photo keepsakes, wrapped in peach and ivory mesh with a sheer bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
+    [
+      personalisedPhotoLilyBouquetDetail,
+      personalisedPhotoLilyBouquetCloseUp,
+      personalisedPhotoLilyBouquetDoor,
+      personalisedPhotoLilyBouquetHandheld,
+    ],
+  ),
+  studioProduct(
+    chocolateCandyLilyBouquet,
+    "chocolate-candy-lily-bouquet",
+    "Chocolate Candy Lily Bouquet",
+    "bouquets",
+    ["Gold", "Lavender", "Ivory", "Blush"],
+    "A cheerful handmade lily bouquet filled with chocolates and Kinder Joy treats, finished with peach mesh and a sheer bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[4], occasions[7]],
+    [
+      chocolateCandyLilyBouquetCloseUp,
+      chocolateCandyLilyBouquetBeige,
+      chocolateCandyLilyBouquetFull,
+    ],
   ),
   studioProduct(
     wrappedPinkLily,

@@ -73,20 +73,22 @@ const newGifts = new Set(newGiftSlugs);
 const homepageCardPositions = [
   [assortedTulipsSlug, 0],
   [photoBouquetSlug, 1],
-  ["wrapped-tulip-chocolate-brown", 4],
-  ["wrapped-tulip-ivory-blush", 5],
-  ["wrapped-tulip-pink-lavender", 6],
-  ["wrapped-tulip-royal-blue", 7],
-  ["wrapped-tulip-red", 8],
-  ["wrapped-tulip-pink", 9],
-  ["wrapped-tulip-lavender", 10],
-  ["wrapped-tulip-yellow", 11],
-  ["sunflower-daisy-bouquet-gold-bow", 12],
-  ["sunflower-daisy-bouquet-pink-mesh", 13],
+  ["personalised-photo-lily-bouquet", 4],
+  ["chocolate-candy-lily-bouquet", 5],
+  ["wrapped-tulip-chocolate-brown", 6],
+  ["wrapped-tulip-ivory-blush", 7],
+  ["wrapped-tulip-pink-lavender", 8],
+  ["wrapped-tulip-royal-blue", 9],
+  ["wrapped-tulip-red", 10],
+  ["wrapped-tulip-pink", 11],
+  ["wrapped-tulip-lavender", 12],
+  ["wrapped-tulip-yellow", 13],
+  ["sunflower-daisy-bouquet-gold-bow", 14],
+  ["sunflower-daisy-bouquet-pink-mesh", 15],
   ["mixed-lily-tulip-bouquet", 2],
   ["red-pearl-flower-bouquet", 3],
   ...newGiftSlugs
-    .map((slug, index) => [slug, 14 + index] as const)
+    .map((slug, index) => [slug, 16 + index] as const)
     .filter(([slug]) => slug !== photoBouquetSlug),
 ] as const;
 
