@@ -276,9 +276,9 @@ describe("App routing", () => {
     expect(studioCollection.every((product) => product.image_url && !product.is_demo)).toBe(true);
     expect(
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
-    ).toHaveLength(38);
+    ).toHaveLength(35);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(111);
+    expect(new Set(photos).size).toBe(89);
   });
 
   it("shows the ivory-wrap sunflower bouquet carousel in the requested order", () => {
@@ -380,20 +380,10 @@ describe("App routing", () => {
       "/car-dashboard-pots",
     );
     const cards = section.querySelectorAll("article");
-    const cardFor = (slug: string) =>
-      section.querySelector(`article[data-product-slug="${slug}"]`)!;
-    expect(
-      cardFor("wrapped-tulips-assorted-colours").querySelector('button[aria-label="Next photo"]'),
-    ).toBeNull();
-    expect(
-      cardFor("blue-lily-photo-bouquet").querySelector('button[aria-label="Next photo"]'),
-    ).not.toBeNull();
-    expect(
-      cardFor("wrapped-tulip-chocolate-brown").querySelector('button[aria-label="Next photo"]'),
-    ).toBeNull();
-    expect(
-      cardFor("pearl-trimmed-floral-rangoli").querySelector('button[aria-label="Next photo"]'),
-    ).not.toBeNull();
+    expect(cards[0]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
+    expect(cards[1]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
+    expect(cards[4]!.querySelector('button[aria-label="Next photo"]')).toBeNull();
+    expect(cards[21]!.querySelector('button[aria-label="Next photo"]')).not.toBeNull();
     const gifts = [
       [
         0,
@@ -402,8 +392,6 @@ describe("App routing", () => {
         "wrapped-tulip-colour-gallery",
       ],
       [1, "Personalised Blue Lily Photo Bouquet", "blue-lily-photo-bouquet"],
-      [2, "Mixed Lily and Tulip Bouquet", "mixed-lily-tulip-bouquet"],
-      [3, "Red Pearl Flower Bouquet", "red-pearl-flower-bouquet"],
       [2, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
       [3, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
       [4, "Wrapped Chocolate Brown Tulip", "wrapped-tulip-chocolate-brown"],
@@ -417,7 +405,7 @@ describe("App routing", () => {
       [12, "Sunflower and Daisy Bouquet with Gold Bow", "sunflower-daisy-bouquet-gold-bow"],
       [13, "Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
       [14, "Royal Blue Tulip Bouquet", "royal-blue-tulip-bouquet"],
-      [15, "Cherry Bow Keychain", "cherry-bow-keychain"],
+      [15, "Red Cherry Keychain", "red-cherry-keychain"],
       [16, "Red and Lavender Tulip Keychain", "red-lavender-tulip-keychain"],
       [17, "Pink and Yellow Tulip Bow Keychain", "pink-yellow-tulip-bow-keychain"],
       [18, "Chocolate Brown Lily Keychain", "chocolate-brown-lily-keychain"],
@@ -426,9 +414,7 @@ describe("App routing", () => {
       [21, "Pearl-Trimmed Floral Pooja Aasan", "pearl-trimmed-floral-rangoli"],
     ] as const;
     gifts.forEach(([index, name, slug, photo = slug]) => {
-      const cardElement = section.querySelector(`article[data-product-slug="${slug}"]`);
-      expect(cardElement).not.toBeNull();
-      const card = within(cardElement as HTMLElement);
+      const card = within(cards[index]!);
       const href = "/product/" + slug;
       expect(card.getByRole("link", { name })).toHaveAttribute("href", href);
       expect(card.getByRole("img")).toHaveAttribute(

@@ -8,22 +8,6 @@ import sunflowerAndDaisyBouquet from "@/assets/collection/sunflower-and-daisy-bo
 import sunflowerDaisyBouquetIvoryWrap from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap.jpg";
 import sunflowerDaisyBouquetIvoryWrapCloseUp from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-close-up.jpg";
 import sunflowerDaisyBouquetIvoryWrapAngle from "@/assets/collection/sunflower-daisy-bouquet-ivory-wrap-angle.jpg";
-import mixedLilyTulipBouquet from "@/assets/collection/mixed-lily-tulip-bouquet.jpg";
-import mixedLilyTulipBouquetWoodenDoor from "@/assets/collection/mixed-lily-tulip-bouquet-wooden-door.jpg";
-import mixedLilyTulipBouquetBeige from "@/assets/collection/mixed-lily-tulip-bouquet-beige.jpg";
-import redPearlFlowerBouquet from "@/assets/collection/red-pearl-flower-bouquet.jpg";
-import redPearlFlowerBouquetWhite from "@/assets/collection/red-pearl-flower-bouquet-white.jpg";
-import redPearlFlowerBouquetDoor from "@/assets/collection/red-pearl-flower-bouquet-door.jpg";
-import redPearlFlowerBouquetBeige from "@/assets/collection/red-pearl-flower-bouquet-beige.jpg";
-import personalisedPhotoLilyBouquet from "@/assets/collection/personalised-photo-lily-bouquet.jpg";
-import personalisedPhotoLilyBouquetDetail from "@/assets/collection/personalised-photo-lily-bouquet-detail.jpg";
-import personalisedPhotoLilyBouquetCloseUp from "@/assets/collection/personalised-photo-lily-bouquet-close-up.jpg";
-import personalisedPhotoLilyBouquetDoor from "@/assets/collection/personalised-photo-lily-bouquet-door.jpg";
-import personalisedPhotoLilyBouquetHandheld from "@/assets/collection/personalised-photo-lily-bouquet-handheld.jpg";
-import chocolateCandyLilyBouquet from "@/assets/collection/chocolate-candy-lily-bouquet.jpg";
-import chocolateCandyLilyBouquetCloseUp from "@/assets/collection/chocolate-candy-lily-bouquet-close-up.jpg";
-import chocolateCandyLilyBouquetBeige from "@/assets/collection/chocolate-candy-lily-bouquet-beige.jpg";
-import chocolateCandyLilyBouquetFull from "@/assets/collection/chocolate-candy-lily-bouquet-full.jpg";
 import wrappedPinkLily from "@/assets/collection/wrapped-pink-lily.jpg";
 import singleSunflower from "@/assets/collection/single-sunflower.jpg";
 import wrappedBurgundyLily from "@/assets/collection/wrapped-burgundy-lily.jpg";
@@ -45,11 +29,13 @@ import royalBlueTulipBouquetAngle from "@/assets/collection/royal-blue-tulip-bou
 import blueLilyPhotoBouquet from "@/assets/collection/blue-lily-photo-bouquet.jpg";
 import blueLilyPhotoBouquetCloseUp from "@/assets/collection/blue-lily-photo-bouquet-close-up.jpg";
 import blueLilyPhotoBouquetHandheld from "@/assets/collection/blue-lily-photo-bouquet-handheld.jpg";
+import purpleWhiteLilyBouquet from "@/assets/collection/purple-white-lily-bouquet.jpg";
+import purpleWhiteLilyBouquetCloseUp from "@/assets/collection/purple-white-lily-bouquet-close-up.jpg";
 import redHibiscusStem from "@/assets/collection/red-hibiscus-stem.jpg";
-import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
 import pearlTrimmedFloralRangoli from "@/assets/collection/pearl-trimmed-floral-rangoli.jpg";
 import pearlTrimmedFloralRangoliOutdoor from "@/assets/collection/pearl-trimmed-floral-rangoli-outdoor.jpg";
 import poojaAasanWithIdol from "@/assets/collection/pearl-trimmed-floral-pooja-aasan-with-idol.jpg";
+import redCherryKeychain from "@/assets/collection/red-cherry-keychain.jpg";
 import redLavenderTulipKeychain from "@/assets/collection/red-lavender-tulip-keychain.jpg";
 import pinkYellowTulipBowKeychain from "@/assets/collection/pink-yellow-tulip-bow-keychain.jpg";
 import chocolateBrownLilyKeychain from "@/assets/collection/chocolate-brown-lily-keychain.jpg";
@@ -86,12 +72,6 @@ import burgundyPearlDiyaHolders from "@/assets/collection/burgundy-pearl-diya-ho
 import pearlFlowerKeychain from "@/assets/collection/pearl-flower-keychain.jpg";
 import layeredIvoryBurgundyDiyaHolders from "@/assets/collection/layered-ivory-burgundy-diya-holders.jpg";
 import pearlFlowerKeychainAngle from "@/assets/collection/pearl-flower-keychain-angle.jpg";
-import redFruitKeychain from "@/assets/collection/red-fruit-keychain.jpg";
-import blueEvilEyeKeychain from "@/assets/collection/blue-evil-eye-keychain.jpg";
-import blueEvilEyeKeychainAngle from "@/assets/collection/blue-evil-eye-keychain-angle.jpg";
-import cherryBowKeychain from "@/assets/collection/cherry-bow-keychain.jpg";
-import pinkFlowerKeychain from "@/assets/collection/pink-flower-keychain.jpg";
-import brownBlueFlowerKeychain from "@/assets/collection/brown-blue-flower-keychain.jpg";
 import shubhLabhHangings from "@/assets/collection/shubh-labh-hangings.jpg";
 import twinSunflowerDashboardPot from "@/assets/collection/twin-sunflower-dashboard-pot.jpg";
 import pinkPearlDiyaHolders from "@/assets/collection/pink-pearl-diya-holders.jpg";
@@ -291,55 +271,6 @@ export const studioCollection = [
     [sunflowerDaisyBouquetIvoryWrapCloseUp, sunflowerDaisyBouquetIvoryWrapAngle],
   ),
   studioProduct(
-    mixedLilyTulipBouquet,
-    "mixed-lily-tulip-bouquet",
-    "Mixed Lily and Tulip Bouquet",
-    "bouquets",
-    ["Gold", "Lavender", "Blush", "Ivory"],
-    "A bright yellow lily with purple, pink and yellow flowers in lilac wrapping, finished with a sheer bow.",
-    [occasions[0], occasions[1], occasions[2], occasions[7]],
-    [mixedLilyTulipBouquetWoodenDoor, mixedLilyTulipBouquetBeige],
-  ),
-  studioProduct(
-    redPearlFlowerBouquet,
-    "red-pearl-flower-bouquet",
-    "Red Pearl Flower Bouquet",
-    "bouquets",
-    ["Rose", "Plum", "Gold", "Ivory"],
-    "A lush bouquet of red pearl-centered flowers in black and gold wrapping, finished with a sheer bow.",
-    [occasions[0], occasions[1], occasions[2], occasions[7]],
-    [redPearlFlowerBouquetWhite, redPearlFlowerBouquetDoor, redPearlFlowerBouquetBeige],
-  ),
-  studioProduct(
-    personalisedPhotoLilyBouquet,
-    "personalised-photo-lily-bouquet",
-    "Personalised Photo Lily Bouquet",
-    "bouquets",
-    ["Lavender", "Ivory", "Blush", "Sage"],
-    "A handmade lavender lily bouquet featuring three treasured photo keepsakes, wrapped in peach and ivory mesh with a sheer bow.",
-    [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
-    [
-      personalisedPhotoLilyBouquetDetail,
-      personalisedPhotoLilyBouquetCloseUp,
-      personalisedPhotoLilyBouquetDoor,
-      personalisedPhotoLilyBouquetHandheld,
-    ],
-  ),
-  studioProduct(
-    chocolateCandyLilyBouquet,
-    "chocolate-candy-lily-bouquet",
-    "Chocolate Candy Lily Bouquet",
-    "bouquets",
-    ["Gold", "Lavender", "Ivory", "Blush"],
-    "A cheerful handmade lily bouquet filled with chocolates and Kinder Joy treats, finished with peach mesh and a sheer bow.",
-    [occasions[0], occasions[1], occasions[2], occasions[4], occasions[7]],
-    [
-      chocolateCandyLilyBouquetCloseUp,
-      chocolateCandyLilyBouquetBeige,
-      chocolateCandyLilyBouquetFull,
-    ],
-  ),
-  studioProduct(
     wrappedPinkLily,
     "wrapped-pink-lily",
     "Wrapped Pink Lily",
@@ -415,6 +346,15 @@ export const studioCollection = [
     [occasions[0], occasions[1], occasions[2], occasions[7]],
   ),
   studioProduct(
+    cherryKeychain,
+    "cherry-keychain",
+    "Cherry Keychain",
+    "keychains",
+    ["Rose", "Sage"],
+    "Two burgundy cherries with green stems on a gold-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
     tulipKeychain,
     "tulip-keychain",
     "Tulip Keychain",
@@ -439,6 +379,15 @@ export const studioCollection = [
     "keychains",
     ["Lavender", "Sage"],
     "Two lavender sprigs on a silver-tone keyring.",
+    [occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
+    redCherryKeychain,
+    "red-cherry-keychain",
+    "Red Cherry Keychain",
+    "keychains",
+    ["Rose", "Sage"],
+    "Two bright red cherries with looped green stems on a silver-tone keyring.",
     [occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
@@ -607,6 +556,16 @@ export const studioCollection = [
     [blueLilyPhotoBouquetCloseUp, blueLilyPhotoBouquetHandheld],
   ),
   studioProduct(
+    purpleWhiteLilyBouquet,
+    "purple-white-lily-bouquet",
+    "Purple and White Lily Bouquet",
+    "bouquets",
+    ["Lavender", "Ivory", "Sage", "Gold"],
+    "A handmade purple-and-white lily bouquet with green accents, soft lavender wrapping and a sheer bow.",
+    [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
+    [purpleWhiteLilyBouquetCloseUp],
+  ),
+  studioProduct(
     magentaLilyBouquet,
     "magenta-lily-bouquet",
     "Magenta Lily and Daisy Bouquet",
@@ -624,53 +583,6 @@ export const studioCollection = [
     "A bright pink flower and pearl loop on a silver-tone keyring.",
     [occasions[1], occasions[3], occasions[7]],
     [pearlFlowerKeychainAngle],
-  ),
-  studioProduct(
-    redFruitKeychain,
-    "red-fruit-keychain",
-    "Red Fruit Keychain",
-    "keychains",
-    ["Rose", "Sage", "Gold"],
-    "A handmade red fruit charm with a bright green stem on a silver-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-  ),
-  studioProduct(
-    blueEvilEyeKeychain,
-    "blue-evil-eye-keychain",
-    "Blue Evil Eye Keychain",
-    "keychains",
-    ["Blue", "Ivory", "Brown"],
-    "A soft handmade blue evil-eye charm with layered rings and a silver-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-    [blueEvilEyeKeychainAngle],
-  ),
-  studioProduct(
-    cherryBowKeychain,
-    "cherry-bow-keychain",
-    "Cherry Bow Keychain",
-    "keychains",
-    ["Rose", "Sage", "Gold"],
-    "A playful pair of red cherries with a green bow and gold-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-    [cherryKeychain, redCherryKeychain],
-  ),
-  studioProduct(
-    pinkFlowerKeychain,
-    "pink-flower-keychain",
-    "Pink Flower Keychain",
-    "keychains",
-    ["Blush", "Rose", "Gold"],
-    "A soft pink handmade flower charm on a gold-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
-  ),
-  studioProduct(
-    brownBlueFlowerKeychain,
-    "brown-blue-flower-keychain",
-    "Brown and Blue Flower Keychain",
-    "keychains",
-    ["Brown", "Blue", "Gold"],
-    "A chocolate-brown flower with a blue centre on a gold-tone keyring.",
-    [occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
     twinSunflowerDashboardPot,
